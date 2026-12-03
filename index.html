@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIHCR — National Institute of Historical and Cultural Research | Quaid-i-Azam University</title>
+  <!-- Google Fonts: Cormorant Garamond, Cinzel, Plus Jakarta Sans & Noto Nastaliq Urdu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            oxford: {
+              DEFAULT: '#0A192F',
+              light: '#112240',
+              dark: '#060F1D',
+            },
+            burgundy: {
+              DEFAULT: '#8B1E2B',
+              light: '#A82636',
+              dark: '#66131D',
+            },
+            parchment: {
+              DEFAULT: '#FDFBF7',
+              warm: '#F5F0E6',
+              card: '#FFFFFF',
+            },
+            stoneborder: '#E5DEC9',
+            gold: {
+              DEFAULT: '#C59B27',
+              light: '#E6C770',
+              muted: '#F9F3E1',
+            },
+            sage: {
+              DEFAULT: '#1E565C',
+              light: '#2A727A',
+              muted: '#EBF3F4',
+            },
+            charcoal: '#1B2432',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            cinzel: ['"Cinzel"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            urdu: ['"Noto Nastaliq Urdu"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Royal Illuminated Archive & Modern Oxbridge Styling */
+    body {
+      background-color: #FDFBF7;
+      color: #1B2432;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .academic-rule {
+      border-top: 1px solid #E5DEC9;
+      position: relative;
+    }
+    .academic-rule::after {
+      content: '';
+      position: absolute;
+      top: -1.5px;
+      left: 0;
+      width: 84px;
+      height: 3px;
+      background: linear-gradient(90deg, #8B1E2B 0%, #C59B27 100%);
+    }
+    .nav-tab-active {
+      color: #E6C770 !important;
+      border-bottom: 2px solid #C59B27 !important;
+      font-weight: 600;
+    }
+    /* Resilient Native Sticky Navbar & Responsive Layout CSS */
+    html, body {
+      overflow-x: clip;
+    }
+    #nihcrSiteHeader {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      width: 100%;
+      background-color: rgba(10, 25, 47, 0.97);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(197, 155, 39, 0.38);
+      box-shadow: 0 10px 28px -8px rgba(6, 15, 29, 0.45);
+    }
+    .nihcr-top-strip {
+      background-color: #060F1D;
+      border-bottom: 1px solid rgba(197, 155, 39, 0.25);
+      color: #E6C770;
+      font-size: 11px;
+    }
+    .nihcr-desktop-nav {
+      display: none;
+    }
+    .nihcr-mobile-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-width: 768px) {
+      .nihcr-desktop-nav {
+        display: flex !important;
+        align-items: center;
+        gap: 0.25rem;
+      }
+      .nihcr-mobile-toggle {
+        display: none !important;
+      }
+      #mobileNavDrawer {
+        display: none !important;
+      }
+    }
+    @media (min-width: 1024px) {
+      .nihcr-desktop-nav {
+        gap: 0.5rem;
+      }
+    }
+    .modal-backdrop {
+      background-color: rgba(10, 25, 47, 0.72);
+      backdrop-filter: blur(4px);
+    }
+    /* Illuminated Editorial Drop Cap */
+    .illuminated-dropcap::first-letter {
+      float: left;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 3.75rem;
+      line-height: 0.82;
+      font-weight: 700;
+      color: #8B1E2B;
+      background: linear-gradient(135deg, #F9F3E1 0%, #F5F0E6 100%);
+      border: 1px solid #C59B27;
+      padding: 0.45rem 0.7rem;
+      margin-right: 0.85rem;
+      margin-top: 0.2rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 12px rgba(197, 155, 39, 0.14);
+    }
+    /* Subtle Islamic-Oxbridge Lattice Pattern */
+    .lattice-watermark {
+      background-image:
+        radial-gradient(circle at 25px 25px, rgba(197, 155, 39, 0.14) 1.5px, transparent 1.5px),
+        linear-gradient(45deg, rgba(230, 199, 112, 0.04) 25%, transparent 25%, transparent 75%, rgba(230, 199, 112, 0.04) 75%),
+        linear-gradient(-45deg, rgba(230, 199, 112, 0.04) 25%, transparent 25%, transparent 75%, rgba(230, 199, 112, 0.04) 75%);
+      background-size: 50px 50px;
+    }
+    /* Elevated Academic Card Hover Lift */
+    .oxbridge-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .oxbridge-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -10px rgba(10, 25, 47, 0.12), 0 0 0 1px rgba(197, 155, 39, 0.35);
+    }
+    /* University Press Book Spine Effect */
+    .press-book-cover {
+      box-shadow: inset 6px 0 10px rgba(0, 0, 0, 0.28), 0 6px 14px rgba(10, 25, 47, 0.15);
+    }
+    /* NIHCR Campus Hero Architectural Backdrop & Vignette */
+    .hero-building-bg {
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+    }
+    .hero-vignette-default {
+      background:
+        radial-gradient(circle at 75% 42%, rgba(10, 25, 47, 0.42) 0%, rgba(10, 25, 47, 0.84) 68%, rgba(6, 15, 29, 0.96) 100%),
+        linear-gradient(95deg, rgba(6, 15, 29, 0.95) 0%, rgba(10, 25, 47, 0.82) 48%, rgba(10, 25, 47, 0.52) 100%);
+      transition: opacity 0.5s ease;
+    }
+    .hero-vignette-clear {
+      background: linear-gradient(180deg, rgba(6, 15, 29, 0.48) 0%, rgba(10, 25, 47, 0.14) 52%, rgba(6, 15, 29, 0.78) 100%);
+      transition: opacity 0.5s ease;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-burgundy selection:text-white flex flex-col min-h-screen">
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-md bg-oxford text-white px-5 py-4 rounded-xl shadow-2xl border border-gold/40 border-l-4 border-l-gold flex items-start gap-3 transition-all duration-300">
+    <svg class="w-5 h-5 text-gold-light shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    <div class="text-sm leading-relaxed" id="toastMessage">Action completed.</div>
+  </div>
+
+  <!-- STICKY OXBRIDGE INSTITUTIONAL NAVIGATION BAR -->
+  <header id="nihcrSiteHeader">
+    <!-- Top Institutional Strip -->
+    <div class="nihcr-top-strip">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="font-cinzel tracking-[0.16em] uppercase text-[10px] sm:text-[11px] font-semibold text-gold-light">
+          CENTRE OF EXCELLENCE &bull; QUAID-I-AZAM UNIVERSITY, ISLAMABAD
+        </div>
+        <div class="flex items-center gap-4 text-[10px] sm:text-[11px] font-cinzel tracking-wider">
+          <span class="hidden sm:inline text-slate-300">EST. DECEMBER 1973</span>
+          <span class="hidden sm:inline text-gold/50">&bull;</span>
+          <a href="#institutional-footer" onclick="scrollToContactFooter(event)" class="text-gold-light hover:text-white font-semibold underline decoration-gold/50 underline-offset-4 transition-colors">
+            Contact Registry
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Sticky Navigation Row -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+        <!-- Brand Crest & Institutional Title -->
+        <a href="#section-overview" onclick="switchSection('overview'); return false;" class="flex items-center gap-3.5 group shrink-0">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-burgundy via-burgundy-dark to-oxford-dark border-2 border-gold/75 flex items-center justify-center shadow-md shrink-0">
+            <svg class="w-6 h-6 text-gold-light" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L3 7.5v9L12 21l9-4.5v-9L12 3z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v10M8 9.5h8" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-cinzel text-lg sm:text-xl font-bold tracking-[0.14em] text-white group-hover:text-gold-light transition-colors">NIHCR</span>
+              <span class="hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-cinzel font-semibold uppercase tracking-wider bg-burgundy/85 text-gold-light border border-gold/40">QAU</span>
+            </div>
+            <p class="font-serif text-xs sm:text-sm text-slate-200 leading-tight max-w-[210px] sm:max-w-none truncate">
+              National Institute of Historical and Cultural Research
+            </p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links (Visible >= 768px) -->
+        <nav class="nihcr-desktop-nav" aria-label="Primary Institutional Navigation">
+          <button type="button" onclick="switchSection('overview')" data-nav="overview" class="nav-btn nav-tab-active px-2.5 lg:px-3.5 py-2 text-xs lg:text-[13px] font-medium text-gold-light hover:text-white transition-colors cursor-pointer whitespace-nowrap">
+            About &amp; Mandate
+          </button>
+          <button type="button" onclick="switchSection('faculty')" data-nav="faculty" class="nav-btn px-2.5 lg:px-3.5 py-2 text-xs lg:text-[13px] font-medium text-slate-200 hover:text-gold-light transition-colors cursor-pointer whitespace-nowrap">
+            Faculty &amp; Fellows
+          </button>
+          <button type="button" onclick="switchSection('publications')" data-nav="publications" class="nav-btn px-2.5 lg:px-3.5 py-2 text-xs lg:text-[13px] font-medium text-slate-200 hover:text-gold-light transition-colors cursor-pointer whitespace-nowrap">
+            Publications Press
+          </button>
+          <button type="button" onclick="switchSection('journals')" data-nav="journals" class="nav-btn px-2.5 lg:px-3.5 py-2 text-xs lg:text-[13px] font-medium text-slate-200 hover:text-gold-light transition-colors cursor-pointer whitespace-nowrap">
+            Biannual Journals
+          </button>
+          <button type="button" onclick="switchSection('library-events')" data-nav="library-events" class="nav-btn px-2.5 lg:px-3.5 py-2 text-xs lg:text-[13px] font-medium text-slate-200 hover:text-gold-light transition-colors cursor-pointer whitespace-nowrap">
+            Library &amp; Events
+          </button>
+          <a href="#institutional-footer" onclick="scrollToContactFooter(event)" class="ml-1 px-3.5 py-2 rounded-lg bg-burgundy hover:bg-burgundy-light text-white text-xs lg:text-[13px] font-semibold border border-gold/45 transition-colors whitespace-nowrap">
+            Contact
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Toggle Button (Visible < 768px) -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          onclick="toggleMobileMenu()"
+          aria-expanded="false"
+          aria-controls="mobileNavDrawer"
+          aria-label="Toggle Navigation Menu"
+          class="nihcr-mobile-toggle p-2.5 rounded-lg bg-oxford-light border border-gold/45 text-gold-light hover:bg-burgundy hover:text-white transition-colors cursor-pointer"
+        >
+          <svg id="mobileMenuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="mobileMenuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Navigation Drawer -->
+    <div id="mobileNavDrawer" class="hidden bg-oxford-dark border-t border-gold/30 px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
+      <button type="button" onclick="handleMobileNav('overview')" data-nav="overview" class="nav-btn nav-tab-active w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium text-gold-light hover:bg-oxford-light transition-colors cursor-pointer">
+        About &amp; Mandate
+      </button>
+      <button type="button" onclick="handleMobileNav('faculty')" data-nav="faculty" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-oxford-light hover:text-gold-light transition-colors cursor-pointer">
+        Faculty &amp; Fellows
+      </button>
+      <button type="button" onclick="handleMobileNav('publications')" data-nav="publications" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-oxford-light hover:text-gold-light transition-colors cursor-pointer">
+        Publications Press
+      </button>
+      <button type="button" onclick="handleMobileNav('journals')" data-nav="journals" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-oxford-light hover:text-gold-light transition-colors cursor-pointer">
+        Biannual Journals
+      </button>
+      <button type="button" onclick="handleMobileNav('library-events')" data-nav="library-events" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-oxford-light hover:text-gold-light transition-colors cursor-pointer">
+        Library &amp; Events
+      </button>
+      <div class="pt-2">
+        <a href="#institutional-footer" onclick="handleMobileContact(event)" class="block w-full text-center px-4 py-2.5 rounded-lg bg-burgundy hover:bg-burgundy-light text-white text-sm font-semibold border border-gold/45 transition-colors">
+          Contact Registry
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. EDITORIAL SPLIT ARCHWAY HERO SECTION WITH NIHCR CAMPUS BUILDING BACKDROP -->
+  <section id="heroBanner" class="bg-oxford-dark text-white relative overflow-hidden border-b-2 border-gold/45 min-h-[540px] lg:min-h-[600px] flex items-center">
+    <!-- Full-Bleed Architectural Photograph of NIHCR Campus Building, QAU Islamabad -->
+    <img
+      id="heroBuildingImg"
+      src="image_generation_content/2968031120598558765"
+      onerror="this.onerror=null; this.src='https://placehold.co/1600x900/0A192F/E6C770?text=NIHCR+Campus+Building+%E2%80%A2+Quaid-i-Azam+University,+Islamabad';"
+      alt="Architectural view of the National Institute of Historical and Cultural Research (NIHCR) building at Quaid-i-Azam University, Islamabad"
+      class="hero-building-bg absolute inset-0 w-full h-full object-cover object-center scale-[1.02] pointer-events-none select-none"
+    />
+
+    <!-- Deep Midnight Cambridge Navy (#0A192F) Radial & Linear Gradient Vignette Overlay -->
+    <div id="heroVignetteLayer" class="hero-vignette-default absolute inset-0 pointer-events-none"></div>
+
+    <!-- Subtle Islamic-Oxbridge Geometric Lattice Watermark -->
+    <div id="heroLatticeLayer" class="absolute inset-0 lattice-watermark opacity-65 pointer-events-none transition-opacity duration-500"></div>
+
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 sm:py-16 lg:py-20 relative z-10">
+      <div id="heroContentGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center transition-all duration-500">
+        <!-- Left 7 Cols: Editorial Heritage Narrative -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-oxford-dark/80 backdrop-blur-xs border border-gold/45 text-gold-light font-cinzel text-xs font-semibold tracking-widest uppercase mb-6 shadow-sm">
+            <span>Founded December 1973</span>
+            <span class="text-gold">&bull;</span>
+            <span>Quaid-i-Azam University</span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold leading-[1.08] text-white mb-6 tracking-tight drop-shadow-[0_2px_12px_rgba(6,15,29,0.75)]">
+            Where Archival Memory Meets <span class="italic font-normal text-gold-light">Critical Historiography</span>
+          </h2>
+          <p class="text-base sm:text-lg text-slate-100 leading-relaxed max-w-2xl mb-8 drop-shadow-[0_1px_8px_rgba(6,15,29,0.7)]">
+            Established in December 1973 as the <em class="font-serif text-xl text-gold-light">National Commission on Historical and Cultural Research</em>, NIHCR stands as Pakistan&rsquo;s foremost autonomous Centre of Excellence dedicated to South Asian Muslim civilization, the Pakistan Movement, and cultural heritage.
+          </p>
+
+          <!-- Direct CTAs to Publications Press & Research Faculty -->
+          <div class="flex flex-wrap items-center gap-3 mb-8">
+            <button onclick="switchSection('publications')" class="px-6 py-3 bg-burgundy hover:bg-burgundy-light text-white font-semibold text-sm rounded-lg shadow-lg border border-gold/35 transition-all cursor-pointer">
+              Explore Publications Press (~200 Titles)
+            </button>
+            <button onclick="switchSection('faculty')" class="px-5 py-3 bg-oxford-dark/70 hover:bg-oxford text-white border border-gold/40 backdrop-blur-xs font-semibold text-sm rounded-lg transition-all cursor-pointer">
+              Meet Research Faculty &amp; Fellows
+            </button>
+          </div>
+
+          <!-- Quick Collection Category Pills -->
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-cinzel uppercase tracking-wider text-gold-light mr-1 drop-shadow-xs">Collections:</span>
+            <button onclick="quickCollectionExplore('English Monographs')" class="px-3 py-1 rounded-full bg-oxford-dark/75 hover:bg-sage text-slate-100 border border-gold/30 backdrop-blur-xs transition-colors cursor-pointer">English Monographs</button>
+            <button onclick="quickCollectionExplore('Urdu Books')" class="px-3 py-1 rounded-full bg-oxford-dark/75 hover:bg-sage text-slate-100 border border-gold/30 backdrop-blur-xs transition-colors cursor-pointer">Urdu Books</button>
+            <button onclick="quickCollectionExplore('Digital Collections')" class="px-3 py-1 rounded-full bg-oxford-dark/75 hover:bg-sage text-slate-100 border border-gold/30 backdrop-blur-xs transition-colors cursor-pointer">Digital Collections</button>
+            <button onclick="switchSection('library-events')" class="px-3 py-1 rounded-full bg-oxford-dark/75 hover:bg-sage text-slate-100 border border-gold/30 backdrop-blur-xs transition-colors cursor-pointer">50,000+ Library Volumes</button>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Archway Showcase Card ("Foundational Charter & Quick Facts") -->
+        <div class="lg:col-span-5">
+          <div class="bg-parchment/95 backdrop-blur-md text-charcoal rounded-t-[2.25rem] rounded-b-2xl p-6 sm:p-8 shadow-2xl border-2 border-gold/65 relative">
+            <div class="flex items-center justify-between border-b border-stoneborder pb-3 mb-4">
+              <span class="font-cinzel text-xs font-bold uppercase tracking-widest text-burgundy">Foundational Charter</span>
+              <span class="px-2.5 py-0.5 bg-sage-muted text-sage text-xs font-semibold rounded-full">Est. Dec 1973</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-oxford mb-2">
+              National Centre of Excellence in History &amp; Culture
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+              Chartered under the Centres of Excellence Act at Quaid-i-Azam University, NIHCR curates rare pre-1947 imprints, oral histories of Freedom Movement pioneers, and biannual HEC-recognized periodicals.
+            </p>
+            <div class="grid grid-cols-2 gap-3 mb-5">
+              <div class="bg-parchment-warm p-3.5 rounded-xl border border-stoneborder">
+                <div class="font-serif text-2xl font-bold text-oxford">50,000+</div>
+                <div class="text-xs text-slate-600 font-medium">Library Volumes &amp; Rare MSS</div>
+              </div>
+              <div class="bg-parchment-warm p-3.5 rounded-xl border border-stoneborder">
+                <div class="font-serif text-2xl font-bold text-burgundy">~200</div>
+                <div class="text-xs text-slate-600 font-medium">Scholarly Books Published</div>
+              </div>
+              <div class="bg-parchment-warm p-3.5 rounded-xl border border-stoneborder">
+                <div class="font-serif text-2xl font-bold text-sage">Since 1980</div>
+                <div class="text-xs text-slate-600 font-medium">Biannual PJHC Periodical</div>
+              </div>
+              <div class="bg-parchment-warm p-3.5 rounded-xl border border-stoneborder">
+                <div class="font-serif text-2xl font-bold text-oxford">50% Off</div>
+                <div class="text-xs text-slate-600 font-medium">Student &amp; Faculty Books</div>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-stoneborder flex items-center justify-between text-xs">
+              <span class="font-semibold text-oxford">Saturday Discourse: 18:00 PST</span>
+              <button onclick="switchSection('library-events')" class="font-bold text-burgundy hover:underline cursor-pointer">
+                View Colloquium &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Bottom-Right Campus Architecture Caption & Interactive Toggle Pill -->
+    <div class="absolute bottom-4 right-4 sm:right-8 z-20 flex flex-wrap items-center gap-2.5 bg-oxford-dark/85 backdrop-blur-md border border-gold/45 rounded-full pl-3.5 pr-2 py-1.5 shadow-xl">
+      <span class="w-2 h-2 rounded-full bg-gold-light shrink-0"></span>
+      <span class="font-cinzel text-[10px] sm:text-[11px] tracking-wider text-parchment/95 font-medium">
+        NIHCR Campus Building &bull; Quaid-i-Azam University, Islamabad
+      </span>
+      <button
+        id="toggleCampusViewBtn"
+        type="button"
+        onclick="toggleCampusArchitectureView()"
+        aria-pressed="false"
+        class="px-3 py-1 rounded-full bg-gold/20 hover:bg-gold text-gold-light hover:text-oxford font-sans text-[11px] font-semibold border border-gold/40 transition-colors cursor-pointer whitespace-nowrap"
+      >
+        View Campus Architecture
+      </button>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT WORKSPACE -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
+
+    <!-- SECTION 1: ABOUT, MANDATE & DIRECTOR'S DESK -->
+    <section id="section-overview" class="view-section space-y-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Left 7 Cols: Illuminated Editorial Narrative & Interactive 4 Core Pillars -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="academic-rule pt-4">
+            <span class="font-cinzel text-xs font-bold uppercase tracking-[0.18em] text-burgundy">About &amp; Institutional Mandate</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-oxford mt-1">
+              Historical Evolution &amp; Four Core Pillars
+            </h2>
+          </div>
+
+          <p class="illuminated-dropcap text-slate-700 leading-relaxed text-[15px]">
+            Founded in December 1973 as the <em>National Commission on Historical and Cultural Research</em> and subsequently constituted as an autonomous Centre of Excellence at Quaid-i-Azam University, Islamabad, NIHCR serves as Pakistan&rsquo;s premier sanctuary for historical inquiry. Our fellows bridge classical Persian and Urdu textual traditions with modern interdisciplinary historiography.
+          </p>
+
+          <!-- Interactive Pillar Selector Tabs -->
+          <div class="bg-parchment-card border border-stoneborder rounded-2xl p-6 shadow-xs space-y-5">
+            <div class="flex flex-wrap gap-2 border-b border-stoneborder pb-4" role="tablist" aria-label="NIHCR Core Research Pillars">
+              <button onclick="selectPillar(0)" data-pillar="0" class="pillar-tab px-3.5 py-2 rounded-lg text-xs font-semibold bg-oxford text-white transition-colors cursor-pointer">
+                I. Freedom Movement
+              </button>
+              <button onclick="selectPillar(1)" data-pillar="1" class="pillar-tab px-3.5 py-2 rounded-lg text-xs font-semibold bg-parchment-warm text-slate-700 hover:bg-stoneborder/60 transition-colors cursor-pointer">
+                II. Islamic Heritage
+              </button>
+              <button onclick="selectPillar(2)" data-pillar="2" class="pillar-tab px-3.5 py-2 rounded-lg text-xs font-semibold bg-parchment-warm text-slate-700 hover:bg-stoneborder/60 transition-colors cursor-pointer">
+                III. Socio-Cultural History
+              </button>
+              <button onclick="selectPillar(3)" data-pillar="3" class="pillar-tab px-3.5 py-2 rounded-lg text-xs font-semibold bg-parchment-warm text-slate-700 hover:bg-stoneborder/60 transition-colors cursor-pointer">
+                IV. Archival Preservation
+              </button>
+            </div>
+            <div id="pillarDisplayBox" class="space-y-2.5">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Distinguished Director's Message Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-parchment-card border border-gold/50 rounded-2xl p-6 sm:p-8 shadow-md relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-oxford via-burgundy to-gold"></div>
+            <div class="flex items-center gap-4 pb-5 mb-5 border-b border-stoneborder">
+              <div class="w-16 h-16 rounded-full bg-gradient-to-br from-oxford to-oxford-light text-gold-light flex items-center justify-center font-serif text-2xl font-bold shrink-0 border-2 border-gold shadow-sm">
+                SMA
+              </div>
+              <div>
+                <span class="font-cinzel text-[11px] font-bold uppercase tracking-widest text-burgundy">From the Director&rsquo;s Desk</span>
+                <h3 class="font-serif text-2xl font-bold text-oxford leading-tight">Prof. Dr. Sajid Mahmood Awan</h3>
+                <p class="text-xs font-medium text-sage mt-0.5">Acting Director &amp; Principal Research Fellow (BPS-20)</p>
+              </div>
+            </div>
+            <blockquote class="font-serif italic text-slate-800 text-lg leading-relaxed mb-5 pl-4 border-l-2 border-gold">
+              &ldquo;History is the critical conscience of a civilization. At NIHCR, we uphold empirical rigor, archival fidelity, and open intellectual debate&mdash;connecting South Asian textual heritage with contemporary global scholarship.&rdquo;
+            </blockquote>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              We welcome visiting fellows, international historians, and researchers to explore our 50,000-volume reference library, biannual HEC-recognized periodicals, and Saturday discourses at Quaid-i-Azam University.
+            </p>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-stoneborder text-xs">
+              <span class="text-slate-500">Email: <a href="mailto:dirnihcr@gmail.com" class="text-oxford font-semibold hover:underline">dirnihcr@gmail.com</a></span>
+              <button onclick="openFacultyModal(0)" class="text-burgundy font-bold hover:underline cursor-pointer">
+                Read Scholar Profile &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: RESEARCH FACULTY & FELLOWS DIRECTORY (Rank Filter Pills Only) -->
+    <section id="section-faculty" class="view-section hidden space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 academic-rule pt-4">
+        <div>
+          <span class="font-cinzel text-xs font-bold uppercase tracking-[0.18em] text-burgundy">Academic Community</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-oxford mt-1">
+            Research Faculty &amp; Fellows Directory
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Filter NIHCR&rsquo;s permanent and visiting research scholars by academic rank.
+          </p>
+        </div>
+
+        <!-- Rank Filter Pills Only -->
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter Fellows by Rank">
+          <button onclick="setFacultyRankFilter('all')" data-rank="all" class="faculty-pill px-4 py-2 rounded-full text-xs font-semibold bg-oxford text-white cursor-pointer">
+            All Scholars
+          </button>
+          <button onclick="setFacultyRankFilter('Professors')" data-rank="Professors" class="faculty-pill px-4 py-2 rounded-full text-xs font-semibold bg-parchment-warm text-slate-700 hover:bg-stoneborder/60 cursor-pointer">
+            Professors
+          </button>
+          <button onclick="setFacultyRankFilter('Associate Professors')" data-rank="Associate Professors" class="faculty-pill px-4 py-2 rounded-full text-xs font-semibold bg-parchment-warm text-slate-700 hover:bg-stoneborder/60 cursor-pointer">
+            Associate Professors
+          </button>
+          <button onclick="setFacultyRankFilter('Research Fellows')" data-rank="Research Fellows" class="faculty-pill px-4 py-2 rounded-full text-xs font-semibold bg-parchment-warm text-slate-700 hover:bg-stoneborder/60 cursor-pointer">
+            Research Fellows
+          </button>
+        </div>
+      </div>
+
+      <div id="facultyGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 3: NIHCR PUBLICATIONS & PRESS CATALOGUE (Category Pills Only) -->
+    <section id="section-publications" class="view-section hidden space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 academic-rule pt-4">
+        <div>
+          <span class="font-cinzel text-xs font-bold uppercase tracking-[0.18em] text-burgundy">NIHCR University Press</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-oxford mt-1">
+            Publications &amp; Press Catalogue
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Over 200 scholarly volumes in English &amp; Urdu. <span class="inline-flex items-center px-2 py-0.5 rounded bg-gold-muted text-oxford font-semibold text-xs border border-gold/40">50% Student &amp; Faculty Discount</span>
+          </p>
+        </div>
+
+        <button onclick="openOrderModal('University Press Bulk / Institutional Quote')" class="px-5 py-2.5 bg-oxford hover:bg-oxford-light text-gold-light text-sm font-semibold rounded-lg border border-gold/40 transition-colors cursor-pointer self-start lg:self-auto">
+          Request Institutional Quote / Order
+        </button>
+      </div>
+
+      <!-- Category Filter Bar (No Search Input) -->
+      <div class="bg-parchment-card border border-stoneborder rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Publication categories">
+          <button onclick="setBookFilter('all')" data-book-cat="all" class="book-cat-btn px-4 py-2 rounded-lg text-xs font-semibold bg-oxford text-white cursor-pointer">
+            All Publications (<span id="countAllBooks">14</span>)
+          </button>
+          <button onclick="setBookFilter('English Monographs')" data-book-cat="English Monographs" class="book-cat-btn px-4 py-2 rounded-lg text-xs font-semibold bg-parchment-warm text-slate-700 hover:bg-stoneborder/60 cursor-pointer">
+            English Monographs
+          </button>
+          <button onclick="setBookFilter('Urdu Books')" data-book-cat="Urdu Books" class="book-cat-btn px-4 py-2 rounded-lg text-xs font-semibold bg-parchment-warm text-slate-700 hover:bg-stoneborder/60 cursor-pointer">
+            Urdu Books
+          </button>
+          <button onclick="setBookFilter('Digital Collections')" data-book-cat="Digital Collections" class="book-cat-btn px-4 py-2 rounded-lg text-xs font-semibold bg-parchment-warm text-slate-700 hover:bg-stoneborder/60 cursor-pointer">
+            Digital Collections
+          </button>
+        </div>
+        <span class="text-xs font-medium text-slate-600">
+          Press Sales Cell: <strong class="text-oxford">+92-333-5112490</strong>
+        </span>
+      </div>
+
+      <!-- Books Grid with University Press Cover Mockups -->
+      <div id="booksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 4: BIANNUAL JOURNALS -->
+    <section id="section-journals" class="view-section hidden space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 academic-rule pt-4">
+        <div>
+          <span class="font-cinzel text-xs font-bold uppercase tracking-[0.18em] text-burgundy">HEC-Recognized Periodicals</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-oxford mt-1">
+            Biannual Research Journals
+          </h2>
+        </div>
+        <button onclick="openSubmissionModal()" class="px-5 py-2.5 bg-burgundy hover:bg-burgundy-dark text-white text-sm font-semibold rounded-lg shadow-sm border border-gold/30 transition-colors cursor-pointer self-start md:self-auto">
+          Author Guidelines &amp; Submission
+        </button>
+      </div>
+
+      <!-- Biannual Journals Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Journal 1: PJHC -->
+        <article class="oxbridge-card bg-parchment-card border border-stoneborder rounded-2xl overflow-hidden shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="bg-gradient-to-r from-oxford to-oxford-light text-white px-6 py-5 border-b-2 border-gold">
+              <div class="flex items-center justify-between font-cinzel text-[11px] uppercase tracking-wider text-gold-light font-semibold mb-1">
+                <span>HEC-Recognized English Biannual &bull; Since 1980</span>
+                <span>ISSN: 1012-7682</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold">Pakistan Journal of History and Culture (PJHC)</h3>
+            </div>
+            <div class="p-6 space-y-4">
+              <p class="text-sm text-slate-700 leading-relaxed">
+                Published continuously since 1980, <em>PJHC</em> is NIHCR&rsquo;s flagship English-language biannual journal (January–June &amp; July–December) dedicated to South Asian historiography, political history, and cultural studies.
+              </p>
+              <div class="bg-parchment p-4 rounded-xl border border-stoneborder space-y-2 text-xs text-slate-700">
+                <div class="font-cinzel font-bold text-oxford uppercase tracking-wide">Editorial &amp; Peer-Review Standards</div>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li><strong>Double-Blind Peer Review:</strong> Refereed by national and international subject experts.</li>
+                  <li><strong>Citation Format:</strong> Chicago Manual of Style (17th Edition, Notes &amp; Bibliography).</li>
+                  <li><strong>Length:</strong> 6,000–8,000 words with a 200-word structured abstract and 5 keywords.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 py-4 bg-parchment-warm border-t border-stoneborder flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs font-medium text-slate-600">Editorial Desk: <span class="text-oxford font-semibold">pjhc@nihcr.edu.pk</span></span>
+            <button onclick="openSubmissionModal('Pakistan Journal of History and Culture (PJHC)')" class="px-4 py-2 bg-oxford hover:bg-oxford-light text-gold-light text-xs font-semibold rounded-lg transition-colors cursor-pointer">
+              Submit English Paper
+            </button>
+          </div>
+        </article>
+
+        <!-- Journal 2: Mujallah-e-Tarikh-o-Saqafat-e-Pakistan (with Noto Nastaliq Urdu) -->
+        <article class="oxbridge-card bg-parchment-card border border-stoneborder rounded-2xl overflow-hidden shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="bg-gradient-to-r from-burgundy to-burgundy-dark text-white px-6 py-5 border-b-2 border-gold">
+              <div class="flex items-center justify-between font-cinzel text-[11px] uppercase tracking-wider text-gold-light font-semibold mb-1">
+                <span>Flagship Urdu Biannual Journal</span>
+                <span>HEC Recognized</span>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mt-1">
+                <h3 class="font-serif text-2xl font-bold">Mujallah-e-Tarikh-o-Saqafat-e-Pakistan</h3>
+                <span dir="rtl" lang="ur" class="font-urdu text-lg text-gold-light leading-loose">مجلہ تاریخ و ثقافتِ پاکستان</span>
+              </div>
+            </div>
+            <div class="p-6 space-y-4">
+              <p class="text-sm text-slate-700 leading-relaxed">
+                The premier Urdu-language biannual research periodical of NIHCR, fostering scholarly monographs, archival discoveries, biographical essays, and literary historiography in Pakistan&rsquo;s national language.
+              </p>
+              <div class="bg-parchment p-4 rounded-xl border border-stoneborder space-y-2 text-xs text-slate-700">
+                <div class="font-cinzel font-bold text-oxford uppercase tracking-wide">Urdu Contributor Requirements</div>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li><strong>Typography:</strong> Composed in InPage / Unicode Nastaliq accompanied by an English abstract.</li>
+                  <li><strong>Originality:</strong> Mandatory HEC Turnitin similarity index below 19%.</li>
+                  <li><strong>Thematic Scope:</strong> Freedom Movement, regional languages, folklore, and rare manuscripts.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 py-4 bg-parchment-warm border-t border-stoneborder flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs font-medium text-slate-600">Issues: <span class="text-oxford font-semibold">Spring &amp; Autumn</span></span>
+            <button onclick="openSubmissionModal('Mujallah-e-Tarikh-o-Saqafat-e-Pakistan')" class="px-4 py-2 bg-burgundy hover:bg-burgundy-dark text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer">
+              Submit Urdu Paper
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: REFERENCE LIBRARY HIGHLIGHTS & WEEKLY COLLOQUIUM -->
+    <section id="section-library-events" class="view-section hidden space-y-14">
+      <!-- Part A: Curated Reference Library Highlights (No Search Input) -->
+      <div class="space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 academic-rule pt-4">
+          <div>
+            <span class="font-cinzel text-xs font-bold uppercase tracking-[0.18em] text-sage">50,000+ Volumes &bull; Rare Manuscripts &bull; Quaid-i-Azam Archives</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-oxford mt-1">
+              NIHCR Reference Library &amp; Archival Highlights
+            </h2>
+          </div>
+          <span class="text-xs font-medium text-slate-700 bg-parchment-warm px-3.5 py-2 rounded-lg border border-stoneborder self-start md:self-auto">
+            Reading Room: Mon–Fri, 08:30–16:30 PST
+          </span>
+        </div>
+
+        <!-- Collection Division Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Library Archival Collections">
+          <button onclick="setLibraryCollection('all')" data-lib-col="all" class="lib-tab-btn px-4 py-2 rounded-lg text-xs font-semibold bg-oxford text-white cursor-pointer">
+            All Special Collections
+          </button>
+          <button onclick="setLibraryCollection('Quaid-i-Azam & Freedom Movement')" data-lib-col="Quaid-i-Azam & Freedom Movement" class="lib-tab-btn px-4 py-2 rounded-lg text-xs font-semibold bg-parchment-warm text-slate-700 hover:bg-stoneborder/60 cursor-pointer">
+            Quaid-i-Azam &amp; Freedom Movement
+          </button>
+          <button onclick="setLibraryCollection('Rare Books & Persian MSS')" data-lib-col="Rare Books & Persian MSS" class="lib-tab-btn px-4 py-2 rounded-lg text-xs font-semibold bg-parchment-warm text-slate-700 hover:bg-stoneborder/60 cursor-pointer">
+            Rare Books &amp; Persian MSS
+          </button>
+          <button onclick="setLibraryCollection('Archival Newspapers & Oral History')" data-lib-col="Archival Newspapers & Oral History" class="lib-tab-btn px-4 py-2 rounded-lg text-xs font-semibold bg-parchment-warm text-slate-700 hover:bg-stoneborder/60 cursor-pointer">
+            Newspapers &amp; Oral History
+          </button>
+        </div>
+
+        <!-- Curated Library Holdings Cards Grid -->
+        <div id="libraryCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Part B: Weekly Saturday Colloquium ("Weekends of Discourse on History") -->
+      <div class="space-y-8 pt-4">
+        <div class="academic-rule pt-4">
+          <span class="font-cinzel text-xs font-bold uppercase tracking-[0.18em] text-burgundy">Public Lectures &amp; Colloquia</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-oxford mt-1">
+            &ldquo;Weekends of Discourse on History&rdquo;
+          </h2>
+        </div>
+
+        <!-- Featured Saturday Colloquium Banner -->
+        <div class="bg-gradient-to-r from-oxford via-oxford-light to-oxford text-white rounded-2xl p-6 sm:p-8 border border-gold/40 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 font-cinzel text-xs uppercase tracking-widest text-gold-light font-semibold">
+              <span>Signature Weekly Colloquium</span>
+              <span>&bull;</span>
+              <span>Every Saturday, 18:00 PST</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold">Weekends of Discourse on History</h3>
+            <p class="text-sm text-slate-200 leading-relaxed">
+              An open academic forum convening Pakistani and international historians, archivists, and visiting fellows to debate primary sources, regional heritage, and historiographical methodology.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button onclick="openRsvpModal('Weekends of Discourse on History (Saturday, 18:00 PST)')" class="px-5 py-3 bg-gold hover:bg-gold-light text-oxford font-bold text-xs uppercase tracking-wider rounded-lg transition-colors cursor-pointer">
+              + RSVP / Calendar Reminder
+            </button>
+          </div>
+        </div>
+
+        <!-- Upcoming Seminar Schedule Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="oxbridge-card bg-parchment-card border border-stoneborder rounded-2xl p-6 flex flex-col justify-between shadow-xs border-t-4 border-t-burgundy">
+            <div>
+              <div class="flex items-center justify-between font-cinzel text-[11px] font-bold text-burgundy uppercase mb-2">
+                <span>Saturday Colloquium</span>
+                <span>18:00 PST</span>
+              </div>
+              <h4 class="font-serif text-xl font-bold text-oxford mb-2">Re-examining Primary Sources of the 1940 Lahore Resolution</h4>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                Speaker: Senior Research Fellows Panel &bull; Venue: NIHCR Seminar Hall, QAU Campus &amp; Live Zoom Stream.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-stoneborder flex items-center justify-between">
+              <span class="text-xs text-sage font-semibold">Open to Scholars</span>
+              <button onclick="openRsvpModal('Re-examining Primary Sources of the 1940 Lahore Resolution')" class="text-xs font-bold text-oxford hover:text-burgundy cursor-pointer">
+                RSVP &amp; Reminder &rarr;
+              </button>
+            </div>
+          </div>
+
+          <div class="oxbridge-card bg-parchment-card border border-stoneborder rounded-2xl p-6 flex flex-col justify-between shadow-xs border-t-4 border-t-sage">
+            <div>
+              <div class="flex items-center justify-between font-cinzel text-[11px] font-bold text-sage uppercase mb-2">
+                <span>National Symposium</span>
+                <span>Call for Papers</span>
+              </div>
+              <h4 class="font-serif text-xl font-bold text-oxford mb-2">National Integration and Cultural Assimilation in Pakistan</h4>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                Exploring federal harmony, regional literary traditions, and shared cultural heritage across Pakistan&rsquo;s provinces and merged districts.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-stoneborder flex items-center justify-between">
+              <span class="text-xs text-slate-500">Abstracts: 300 Words</span>
+              <button onclick="openSubmissionModal('National Integration Conference Abstract')" class="text-xs font-bold text-burgundy hover:underline cursor-pointer">
+                Submit Abstract &rarr;
+              </button>
+            </div>
+          </div>
+
+          <div class="oxbridge-card bg-parchment-card border border-stoneborder rounded-2xl p-6 flex flex-col justify-between shadow-xs border-t-4 border-t-gold">
+            <div>
+              <div class="flex items-center justify-between font-cinzel text-[11px] font-bold text-gold uppercase mb-2">
+                <span>Archival Workshop</span>
+                <span>Research Series</span>
+              </div>
+              <h4 class="font-serif text-xl font-bold text-oxford mb-2">Persian Paleography &amp; Reading Pre-1947 Gazetteers</h4>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                Hands-on methodological workshop for researchers utilizing NIHCR&rsquo;s rare Persian chronicles and bound newspaper holdings.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-stoneborder flex items-center justify-between">
+              <span class="text-xs text-slate-500">NIHCR Resource Centre</span>
+              <button onclick="openRsvpModal('Persian Paleography & Pre-1947 Gazetteers Workshop')" class="text-xs font-bold text-oxford hover:text-burgundy cursor-pointer">
+                Reserve Seat &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 4. COMPREHENSIVE UK-STYLE MULTI-COLUMN FOOTER -->
+  <footer id="institutional-footer" class="bg-oxford-dark text-slate-300 border-t-2 border-gold/50 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+        <!-- Col 1: Institutional Identity & Campus Contact -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="font-serif text-2xl font-bold text-white leading-snug">
+            National Institute of Historical and Cultural Research (NIHCR)
+          </div>
+          <p class="font-cinzel text-xs uppercase tracking-[0.18em] text-gold-light font-semibold">
+            Centre of Excellence &bull; Quaid-i-Azam University
+          </p>
+          <address class="not-italic text-sm text-slate-300 leading-relaxed space-y-1.5 pt-1">
+            <p>Near Quaid-i-Azam University, New Campus, Shahdara Road</p>
+            <p>P.O. Box 1230, Islamabad-44000, Pakistan</p>
+            <p class="pt-2"><strong class="text-white">Telephone / Fax:</strong> +92-51-2896153-54</p>
+            <p><strong class="text-white">University Press Sales:</strong> +92-333-5112490</p>
+            <p><strong class="text-white">Official Email:</strong> <a href="mailto:dirnihcr@gmail.com" class="text-gold-light hover:underline">dirnihcr@gmail.com</a></p>
+          </address>
+        </div>
+
+        <!-- Col 2: Institute & Scholarship -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-cinzel text-xs font-bold uppercase tracking-widest text-gold-light">Institute &amp; Scholarship</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="switchSection('overview')" class="hover:text-gold-light transition-colors cursor-pointer">About &amp; Mandate (Est. 1973)</button></li>
+            <li><button onclick="switchSection('faculty')" class="hover:text-gold-light transition-colors cursor-pointer">Research Faculty &amp; Fellows</button></li>
+            <li><button onclick="switchSection('library-events')" class="hover:text-gold-light transition-colors cursor-pointer">Reference Library (50,000+ Vols)</button></li>
+            <li><button onclick="switchSection('library-events')" class="hover:text-gold-light transition-colors cursor-pointer">Weekends of Discourse on History</button></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: University Press & Periodicals -->
+        <div class="lg:col-span-4 space-y-3">
+          <h4 class="font-cinzel text-xs font-bold uppercase tracking-widest text-gold-light">University Press &amp; Journals</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="switchSection('publications')" class="hover:text-gold-light transition-colors cursor-pointer">Publications Catalogue (~200 Titles)</button></li>
+            <li><button onclick="switchSection('journals')" class="hover:text-gold-light transition-colors cursor-pointer">Pakistan Journal of History &amp; Culture (PJHC)</button></li>
+            <li><button onclick="switchSection('journals')" class="hover:text-gold-light transition-colors cursor-pointer">Mujallah-e-Tarikh-o-Saqafat-e-Pakistan</button></li>
+            <li><a href="https://qau.edu.pk" target="_blank" rel="noopener noreferrer" class="hover:text-gold-light transition-colors">Quaid-i-Azam University Main Portal &nearr;</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Institutional Colophon -->
+      <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>&copy; <span id="currentYear"></span> National Institute of Historical and Cultural Research (NIHCR), Islamabad. All rights reserved.</p>
+        <p class="font-cinzel tracking-wider text-gold-light/80">Colophon &bull; Centre of Excellence, Quaid-i-Azam University</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE MODALS                                                    -->
+  <!-- ===================================================================== -->
+
+  <!-- Modal 1: Scholar Profile Drawer/Modal -->
+  <div id="facultyModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="facultyModalTitle">
+    <div class="bg-parchment-card border border-gold/50 rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeModal('facultyModal')" aria-label="Close modal" class="absolute top-5 right-5 text-slate-400 hover:text-oxford p-1 cursor-pointer">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="facultyModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Publication Order / Quote Request Modal -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="bg-parchment-card border border-gold/50 rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeModal('orderModal')" aria-label="Close modal" class="absolute top-5 right-5 text-slate-400 hover:text-oxford p-1 cursor-pointer">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <span class="font-cinzel text-xs font-bold uppercase tracking-widest text-burgundy">NIHCR University Press</span>
+      <h3 id="orderModalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-oxford mt-1 mb-3">Publication Order &amp; Quote Request</h3>
+      <div class="bg-gold-muted border border-gold/50 rounded-xl p-4 text-xs text-oxford space-y-1 mb-5">
+        <div class="font-bold">50% Academic &amp; Library Privilege:</div>
+        <p>Enrolled students, research scholars, university faculty, and institutional libraries receive a <strong>50% discount</strong> on listed PKR prices. Direct Press Cell: <strong>+92-333-5112490</strong>.</p>
+      </div>
+      <form onsubmit="submitOrderForm(event)" class="space-y-4">
+        <div>
+          <label class="block font-cinzel text-xs font-bold text-oxford uppercase mb-1">Selected Title(s)</label>
+          <input id="orderBookTitleInput" type="text" required class="w-full px-3.5 py-2 text-sm bg-parchment border border-stoneborder rounded-lg focus:outline-none focus:border-gold" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-cinzel text-xs font-bold text-oxford uppercase mb-1">Full Name</label>
+            <input type="text" required placeholder="Prof. / Dr. / Mr. / Ms." class="w-full px-3.5 py-2 text-sm bg-parchment border border-stoneborder rounded-lg focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block font-cinzel text-xs font-bold text-oxford uppercase mb-1">Applicant Category</label>
+            <select class="w-full px-3.5 py-2 text-sm bg-parchment border border-stoneborder rounded-lg focus:outline-none focus:border-gold">
+              <option>Student / Research Scholar (50% Discount)</option>
+              <option>University Faculty Member (50% Discount)</option>
+              <option>University / Public Library</option>
+              <option>General Reader / Distributor</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-cinzel text-xs font-bold text-oxford uppercase mb-1">Email Address</label>
+            <input type="email" required placeholder="scholar@university.edu.pk" class="w-full px-3.5 py-2 text-sm bg-parchment border border-stoneborder rounded-lg focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block font-cinzel text-xs font-bold text-oxford uppercase mb-1">Contact Number</label>
+            <input type="tel" required placeholder="+92-300-0000000" class="w-full px-3.5 py-2 text-sm bg-parchment border border-stoneborder rounded-lg focus:outline-none focus:border-gold" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeModal('orderModal')" class="px-4 py-2 text-sm font-medium text-slate-600 hover:text-oxford cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 bg-burgundy hover:bg-burgundy-dark text-white text-sm font-semibold rounded-lg cursor-pointer">Submit Order Quote</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Author Submission Guidelines Checklist Modal -->
+  <div id="submissionModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="submissionModalTitle">
+    <div class="bg-parchment-card border border-gold/50 rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeModal('submissionModal')" aria-label="Close modal" class="absolute top-5 right-5 text-slate-400 hover:text-oxford p-1 cursor-pointer">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <span class="font-cinzel text-xs font-bold uppercase tracking-widest text-burgundy">Editorial Board &bull; Double-Blind Peer Review</span>
+      <h3 id="submissionModalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-oxford mt-1 mb-3">Author Guidelines &amp; Manuscript Submission</h3>
+
+      <div class="bg-parchment border border-stoneborder rounded-xl p-4 mb-5 space-y-2.5 text-xs text-slate-700">
+        <div class="font-cinzel font-bold text-oxford uppercase">Mandatory Editorial Checklist:</div>
+        <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" required class="accent-burgundy" /> Unpublished manuscript (6,000–8,000 words) with 200-word abstract &amp; 5 keywords.</label>
+        <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" required class="accent-burgundy" /> Chicago 17th Edition citation format (English) or Unicode Nastaliq (Urdu).</label>
+        <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" required class="accent-burgundy" /> HEC Turnitin Similarity Report attached (&lt;19% overall similarity).</label>
+        <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" required class="accent-burgundy" /> Separate cover sheet with author bio-note and ORCID / institutional email.</label>
+      </div>
+
+      <form onsubmit="submitManuscriptForm(event)" class="space-y-4">
+        <div>
+          <label class="block font-cinzel text-xs font-bold text-oxford uppercase mb-1">Target Journal / Symposium</label>
+          <select id="submissionJournalSelect" class="w-full px-3.5 py-2 text-sm bg-parchment border border-stoneborder rounded-lg focus:outline-none focus:border-gold">
+            <option>Pakistan Journal of History and Culture (PJHC)</option>
+            <option>Mujallah-e-Tarikh-o-Saqafat-e-Pakistan</option>
+            <option>National Integration Conference Abstract</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-cinzel text-xs font-bold text-oxford uppercase mb-1">Manuscript Title</label>
+          <input type="text" required placeholder="Full Academic Paper Title" class="w-full px-3.5 py-2 text-sm bg-parchment border border-stoneborder rounded-lg focus:outline-none focus:border-gold" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-cinzel text-xs font-bold text-oxford uppercase mb-1">Corresponding Author</label>
+            <input type="text" required placeholder="Name & Academic Title" class="w-full px-3.5 py-2 text-sm bg-parchment border border-stoneborder rounded-lg focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block font-cinzel text-xs font-bold text-oxford uppercase mb-1">Institutional Email</label>
+            <input type="email" required placeholder="author@university.edu.pk" class="w-full px-3.5 py-2 text-sm bg-parchment border border-stoneborder rounded-lg focus:outline-none focus:border-gold" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeModal('submissionModal')" class="px-4 py-2 text-sm font-medium text-slate-600 hover:text-oxford cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 bg-burgundy hover:bg-burgundy-dark text-white text-sm font-semibold rounded-lg cursor-pointer">Log Manuscript Submission</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Colloquium RSVP & Calendar Reminder Modal -->
+  <div id="rsvpModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="rsvpModalTitle">
+    <div class="bg-parchment-card border border-gold/50 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeModal('rsvpModal')" aria-label="Close modal" class="absolute top-5 right-5 text-slate-400 hover:text-oxford p-1 cursor-pointer">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <span class="font-cinzel text-xs font-bold uppercase tracking-widest text-burgundy">NIHCR Colloquium Series</span>
+      <h3 id="rsvpModalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-oxford mt-1 mb-3">RSVP &amp; Calendar Reminder</h3>
+      <p class="text-xs text-slate-600 leading-relaxed mb-4">
+        Reserve your seat at the NIHCR Seminar Hall (Quaid-i-Azam University Campus) or receive the live Zoom link for Saturday sessions at 18:00 PST.
+      </p>
+      <form onsubmit="submitRsvpForm(event)" class="space-y-4">
+        <div>
+          <label class="block font-cinzel text-xs font-bold text-oxford uppercase mb-1">Colloquium / Lecture Session</label>
+          <input id="rsvpEventInput" type="text" required class="w-full px-3.5 py-2 text-sm bg-parchment border border-stoneborder rounded-lg focus:outline-none focus:border-gold" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-cinzel text-xs font-bold text-oxford uppercase mb-1">Participant Name</label>
+            <input type="text" required placeholder="Full Name" class="w-full px-3.5 py-2 text-sm bg-parchment border border-stoneborder rounded-lg focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block font-cinzel text-xs font-bold text-oxford uppercase mb-1">Attendance Mode</label>
+            <select class="w-full px-3.5 py-2 text-sm bg-parchment border border-stoneborder rounded-lg focus:outline-none focus:border-gold">
+              <option>In-Person (NIHCR Seminar Hall, QAU)</option>
+              <option>Online Live Stream (Zoom Link)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-cinzel text-xs font-bold text-oxford uppercase mb-1">Email for Calendar Invite</label>
+          <input type="email" required placeholder="scholar@university.edu.pk" class="w-full px-3.5 py-2 text-sm bg-parchment border border-stoneborder rounded-lg focus:outline-none focus:border-gold" />
+        </div>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeModal('rsvpModal')" class="px-4 py-2 text-sm font-medium text-slate-600 hover:text-oxford cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 bg-oxford hover:bg-oxford-light text-gold-light text-sm font-semibold rounded-lg cursor-pointer">Confirm RSVP &amp; Reminder</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT DATA & INTERACTIVE CONTROLLERS -->
+  <script>
+    // 1. FOUR CORE RESEARCH PILLARS DATA
+    const corePillarsData = [
+      {
+        title: 'Pillar I: History of the Freedom Movement & Pakistan',
+        tag: '1857–1947 & Constitutional Statecraft',
+        desc: 'Critical investigation of the All-India Muslim League, Quaid-i-Azam Muhammad Ali Jinnah&rsquo;s constitutional leadership, provincial mobilization across Punjab, KP, Sindh, Bengal, and Balochistan, and post-1947 nation-building.',
+        highlight: 'Key Series: Quaid-i-Azam Papers, London Muslim League & Partition Studies',
+      },
+      {
+        title: 'Pillar II: Islamic Heritage & Civilization in South Asia',
+        tag: '712 AD – 1857 Intellectual & Architectural Legacy',
+        desc: 'Preserving and interpreting the rich tapestry of South Asian Muslim civilization—spanning Sufi orders, Persianate literary culture, mosque and mausoleum architecture, and socio-religious reform movements.',
+        highlight: 'Key Series: Uchchh Architecture, Mosque Architecture in Sindh & Persian Chronicles',
+      },
+      {
+        title: 'Pillar III: Socio-Cultural & Regional History of Pakistan',
+        tag: 'Pluralism, Folklore & Provincial Traditions',
+        desc: 'Interdisciplinary scholarship documenting Pakistan&rsquo;s diverse linguistic, literary, culinary, and folk traditions—from Pashto Tappa and Punjabi political culture to Baloch and Sindhi heritage.',
+        highlight: 'Key Series: Cultural History of Pakistan & Regional Historical Monographs',
+      },
+      {
+        title: 'Pillar IV: Historiography & Archival Preservation',
+        tag: '50,000+ Volumes & Oral History Archives',
+        desc: 'Acquiring, indexing, and digitizing rare pre-Partition newspapers (Civil & Military Gazette), district gazetteers, and oral history interviews with pioneers of the freedom struggle.',
+        highlight: 'Key Facility: NIHCR Reference Library & Open-Access Archival Reading Room',
+      },
+    ];
+
+    // 2. AUTHENTIC NIHCR FACULTY & FELLOWS DATA
+    const facultyData = [
+      {
+        name: 'Prof. Dr. Sajid Mahmood Awan',
+        initials: 'SMA',
+        rank: 'Acting Director & Principal Research Fellow (Professor)',
+        filterGroup: 'Professors',
+        bps: 'BPS-20',
+        focus: 'History, Politics & Culture of Punjab, Historiography, Media Studies',
+        emails: ['smawan@qau.edu.pk', 'dirnihcr@gmail.com'],
+        phone: '+92-51-2896153-54 (Ext. 101)',
+        selectedWorks: [
+          'Electoral Politics in Punjab: Historical Perspectives',
+          'Media, Society and Political Culture in South Asia',
+          'Historiographical Trends in Modern Pakistan',
+        ],
+        bio: 'Leads the National Institute of Historical and Cultural Research as Acting Director and Principal Research Fellow. Specializes in the political history of Punjab, South Asian historiography, electoral politics, and media studies.',
+      },
+      {
+        name: 'Dr. Altaf Ullah',
+        initials: 'AU',
+        rank: 'Senior Research Fellow (Associate Professor)',
+        filterGroup: 'Associate Professors',
+        bps: 'BPS-19',
+        focus: 'Governance, Merged Districts of KP (FATA), Constitutional History',
+        emails: ['altaf@nihcr.edu.pk'],
+        phone: '+92-51-2896153-54 (Ext. 108)',
+        selectedWorks: [
+          'Directory of Writers in History and Culture (Compiler)',
+          'Constitutional & Administrative Evolution of the Merged Districts of KP',
+          'Tribal Governance and Frontier Policy in Pakistan',
+        ],
+        bio: 'Senior Research Fellow focusing on administrative governance, constitutional evolution, the former Federally Administered Tribal Areas (Merged Districts of Khyber Pakhtunkhwa), and bio-bibliographical reference works.',
+      },
+      {
+        name: 'Dr. Muhammad Hassan',
+        initials: 'MH',
+        rank: 'Senior Research Fellow (Associate Professor)',
+        filterGroup: 'Associate Professors',
+        bps: 'BPS-19',
+        focus: 'Modern South Asian History & Historiography',
+        emails: ['mhassan@qau.edu.pk'],
+        phone: '+92-51-2896153-54 (Ext. 112)',
+        selectedWorks: [
+          'Colonial Knowledge and South Asian Historiography',
+          'Intellectual Currents in Nineteenth-Century Muslim India',
+        ],
+        bio: 'Senior Research Fellow specializing in modern South Asian intellectual history, colonial and post-colonial historiography, and archival source criticism.',
+      },
+      {
+        name: 'Dr. Rahat Zubair Malik',
+        initials: 'RZM',
+        rank: 'Senior Research Fellow (Associate Professor)',
+        filterGroup: 'Associate Professors',
+        bps: 'BPS-19',
+        focus: 'Political History, Parliamentary Evolution & Archival Research',
+        emails: ['rahatzubair@gmail.com'],
+        phone: '+92-51-2896153-54 (Ext. 119)',
+        selectedWorks: [
+          'Parliamentary Democracy and Constitutional Debates in Pakistan',
+          'Archival Sources on the Pakistan Freedom Movement',
+        ],
+        bio: 'Senior Research Fellow specializing in Pakistan&rsquo;s political history, archival documentation, parliamentary evolution, and freedom movement studies.',
+      },
+      {
+        name: 'Dr. Akhtar Rasool Bodla',
+        initials: 'ARB',
+        rank: 'Senior Research Fellow (Associate Professor)',
+        filterGroup: 'Associate Professors',
+        bps: 'BPS-19',
+        focus: 'Regional Social History & Cultural Heritage Studies',
+        emails: ['arbodla@qau.edu.pk'],
+        phone: '+92-51-2896153-54 (Ext. 115)',
+        selectedWorks: [
+          'Local Historiography and Cultural Traditions of Central Punjab',
+          'Sufi Shrines and Social Cohesion in Pakistan',
+        ],
+        bio: 'Senior Research Fellow investigating regional social history, cultural heritage traditions, and local historiographical sources of Pakistan.',
+      },
+      {
+        name: 'Dr. Rao Nadeem Alam',
+        initials: 'RNA',
+        rank: 'Research Fellow / Visiting Faculty Associate',
+        filterGroup: 'Research Fellows',
+        bps: 'BPS-18',
+        focus: 'Cultural Anthropology, Heritage Ethnography & Social History',
+        emails: ['info@nihcr.edu.pk'],
+        phone: '+92-51-2896153-54 (Ext. 122)',
+        selectedWorks: [
+          'Ethnographic Approaches to Pakistani Cultural Heritage',
+          'Material Culture and Living Traditions in South Asia',
+        ],
+        bio: 'Focuses on cultural anthropology, ethnographic documentation of living heritage, and interdisciplinary social history of Pakistan.',
+      },
+    ];
+
+    // 3. NIHCR UNIVERSITY PRESS BOOK CATALOGUE DATA
+    const booksData = [
+      {
+        title: 'All India Muslim League & the Creation of Pakistan',
+        author: 'NIHCR Archival & Digital Series',
+        category: 'Digital Collections',
+        language: 'English / Digital',
+        pricePkr: 'PKR 1,800',
+        coverTheme: 'from-oxford to-oxford-light',
+        desc: 'Foundational resolutions, session proceedings, and digitized primary records tracing the All-India Muslim League from 1906 to 1947.',
+      },
+      {
+        title: 'Jenkins and the Partition of Punjab 1947',
+        author: 'NIHCR Partition Studies Series',
+        category: 'English Monographs',
+        language: 'English',
+        pricePkr: 'PKR 1,600',
+        coverTheme: 'from-burgundy to-burgundy-dark',
+        desc: 'Critical evaluation of Sir Evan Jenkins&rsquo; governorship, administrative correspondence, and the tumultuous partition of Punjab in 1947.',
+      },
+      {
+        title: 'Cultural History of Pakistan: Culinary, Kitchen Cuisine and Khaabay of Lahore',
+        author: 'NIHCR Cultural Heritage Series',
+        category: 'English Monographs',
+        language: 'English',
+        pricePkr: 'PKR 2,200',
+        coverTheme: 'from-sage to-oxford',
+        desc: 'An interdisciplinary cultural history exploring Lahore&rsquo;s culinary traditions, royal kitchens, social etiquette, and gastronomic heritage.',
+      },
+      {
+        title: 'Index of Civil & Military Gazette Lahore 1919–1935',
+        author: 'NIHCR Reference & Archival Division',
+        category: 'Digital Collections',
+        language: 'English / Digital',
+        pricePkr: 'PKR 2,500',
+        coverTheme: 'from-oxford-dark to-sage',
+        desc: 'Digitized chronological and subject index to the historic Lahore daily, providing indispensable access to interwar Punjab and British India.',
+      },
+      {
+        title: 'Muslim Politics and Leadership in South Asia (1876–92)',
+        author: 'NIHCR Historical Series',
+        category: 'English Monographs',
+        language: 'English',
+        pricePkr: 'PKR 1,400',
+        coverTheme: 'from-oxford to-burgundy-dark',
+        desc: 'Examines late nineteenth-century Muslim political awakening, Sir Syed Ahmad Khan&rsquo;s educational movement, and responses to British rule.',
+      },
+      {
+        title: 'The Role of NWFP Women in the Freedom Struggle for Pakistan (1930–1947)',
+        author: 'NIHCR Freedom Movement Series',
+        category: 'English Monographs',
+        language: 'English',
+        pricePkr: 'PKR 1,500',
+        coverTheme: 'from-burgundy-dark to-oxford',
+        desc: 'Documents the pivotal grassroots mobilization, civil disobedience, and referendum campaigns led by women in Khyber Pakhtunkhwa.',
+      },
+      {
+        title: 'Evolution and Development of Mosque Architecture in Sindh',
+        author: 'NIHCR Art & Architecture Series',
+        category: 'English Monographs',
+        language: 'English',
+        pricePkr: 'PKR 2,400',
+        coverTheme: 'from-sage to-sage-light',
+        desc: 'Architectural survey of Sindh&rsquo;s historic mosques from Banbhore and Thatta to Kalhora and Talpur monuments, highlighting tilework and stonework.',
+      },
+      {
+        title: 'London Muslim League (1908–1928): An Historical Study',
+        author: 'NIHCR Historical Series',
+        category: 'Digital Collections',
+        language: 'English / Digital',
+        pricePkr: 'PKR 1,450',
+        coverTheme: 'from-oxford to-oxford-light',
+        desc: 'Analyzes Syed Ameer Ali&rsquo;s London branch of the All-India Muslim League and its parliamentary advocacy in Britain.',
+      },
+      {
+        title: 'British Historiography of South Asia',
+        author: 'NIHCR Historiography Series',
+        category: 'English Monographs',
+        language: 'English',
+        pricePkr: 'PKR 1,350',
+        coverTheme: 'from-oxford-dark to-oxford',
+        desc: 'Critiques colonial schools of historical writing—Utilitarian, Evangelical, and Imperialist—and their enduring impact on South Asian history.',
+      },
+      {
+        title: 'Uchchh: History and Architecture',
+        author: 'NIHCR Art & Architecture Series',
+        category: 'English Monographs',
+        language: 'English',
+        pricePkr: 'PKR 2,100',
+        coverTheme: 'from-sage to-oxford',
+        desc: 'Scholarly study of Uchchh Sharif as a medieval center of Sufi learning and its signature blue-glazed brick mausolea.',
+      },
+      {
+        title: 'Directory of Writers in History and Culture',
+        author: 'Compiled by Dr. Altaf Ullah',
+        category: 'Digital Collections',
+        language: 'English / Digital',
+        pricePkr: 'PKR 1,600',
+        coverTheme: 'from-oxford to-sage',
+        desc: 'Bio-bibliographical reference directory cataloging contemporary Pakistani historians, researchers, and cultural scholars.',
+      },
+      {
+        title: 'Mather-e-Millat Mohterma Fatima Jinnah Ke Aham Waqiat',
+        urduTitle: 'مادرِ ملت محترمہ فاطمہ جناح کے اہم واقعات',
+        author: 'NIHCR Biographical Series',
+        category: 'Urdu Books',
+        language: 'Urdu',
+        pricePkr: 'PKR 1,200',
+        coverTheme: 'from-burgundy to-oxford',
+        desc: 'Chronological and documentary Urdu account of the life, political struggle, and statesmanship of Mohterma Fatima Jinnah.',
+      },
+      {
+        title: 'Kitab Qaum Joya',
+        urduTitle: 'کتاب قوم جویا',
+        author: 'NIHCR Urdu Publications',
+        category: 'Urdu Books',
+        language: 'Urdu',
+        pricePkr: 'PKR 1,100',
+        coverTheme: 'from-oxford-light to-burgundy-dark',
+        desc: 'Classical Urdu historical treatise examining South Asian Muslim intellectual traditions and socio-political thought.',
+      },
+      {
+        title: 'Gujranwala: Saqafati wa Siasi Tarikh',
+        urduTitle: 'گوجرانوالہ: ثقافتی و سیاسی تاریخ',
+        author: 'NIHCR Regional History Series',
+        category: 'Urdu Books',
+        language: 'Urdu',
+        pricePkr: 'PKR 1,300',
+        coverTheme: 'from-sage to-oxford-dark',
+        desc: 'Comprehensive Urdu study tracing the political, literary, and cultural evolution of Gujranwala from antiquity to modern times.',
+      },
+    ];
+
+    // 4. CURATED REFERENCE LIBRARY HIGHLIGHTS DATA
+    const libraryHoldings = [
+      {
+        callNo: 'QAP-AIML-1906/47',
+        title: 'Quaid-i-Azam Papers & All-India Muslim League Records',
+        category: 'Quaid-i-Azam & Freedom Movement',
+        status: 'Archival Reading Room',
+        summary: 'Original session proceedings, constitutional correspondence, and microfilmed papers chronicling the Pakistan Movement.',
+      },
+      {
+        callNo: 'ARC-CMG-1919/35',
+        title: 'Civil & Military Gazette (Lahore) Bound & Indexed Volumes',
+        category: 'Archival Newspapers & Oral History',
+        status: 'Reading Room Access',
+        summary: 'Complete interwar runs of Lahore&rsquo;s historic daily newspaper paired with NIHCR&rsquo;s analytical subject index.',
+      },
+      {
+        callNo: 'MSS-PER-042',
+        title: 'Classical Persian Chronicles & Mughal Tazkiras',
+        category: 'Rare Books & Persian MSS',
+        status: 'Supervised Rare Vault',
+        summary: 'Pre-colonial Persian histories, Sufi biographical dictionaries, and rare lithographed South Asian imprints.',
+      },
+      {
+        callNo: 'ARC-OHP-001/120',
+        title: 'NIHCR Oral History Project Transcripts',
+        category: 'Archival Newspapers & Oral History',
+        status: 'Archival Requisition',
+        summary: 'Recorded testimonies and transcribed interviews with veteran leaders and participants of the 1940–1947 freedom struggle.',
+      },
+      {
+        callNo: 'PRD-PJHC-1980',
+        title: 'Complete Backfile: PJHC & Mujallah Periodicals',
+        category: 'Quaid-i-Azam & Freedom Movement',
+        status: 'Open Stacks',
+        summary: 'Every biannual issue published since 1980 alongside major South Asian historical journals and proceedings.',
+      },
+      {
+        callNo: 'RAR-GAZ-1883/1935',
+        title: 'Imperial & District Gazetteers of British India',
+        category: 'Rare Books & Persian MSS',
+        status: 'Reference Only',
+        summary: 'Comprehensive administrative, demographic, and cultural gazetteers covering Punjab, KP, Sindh, and Balochistan.',
+      },
+    ];
+
+    let activeBookCategory = 'all';
+    let activeFacultyRank = 'all';
+    let activeLibraryCol = 'all';
+    let isCampusArchitectureView = false;
+
+    // HERO CAMPUS ARCHITECTURE VIEW TOGGLE
+    function toggleCampusArchitectureView() {
+      isCampusArchitectureView = !isCampusArchitectureView;
+      const contentGrid = document.getElementById('heroContentGrid');
+      const vignetteLayer = document.getElementById('heroVignetteLayer');
+      const latticeLayer = document.getElementById('heroLatticeLayer');
+      const buildingImg = document.getElementById('heroBuildingImg');
+      const toggleBtn = document.getElementById('toggleCampusViewBtn');
+
+      if (isCampusArchitectureView) {
+        contentGrid.classList.add('opacity-0', 'pointer-events-none', 'scale-[0.985]');
+        vignetteLayer.classList.remove('hero-vignette-default');
+        vignetteLayer.classList.add('hero-vignette-clear');
+        latticeLayer.classList.add('opacity-0');
+        buildingImg.classList.remove('scale-[1.02]');
+        buildingImg.classList.add('scale-100');
+        toggleBtn.textContent = 'Restore Editorial Overlay';
+        toggleBtn.setAttribute('aria-pressed', 'true');
+      } else {
+        contentGrid.classList.remove('opacity-0', 'pointer-events-none', 'scale-[0.985]');
+        vignetteLayer.classList.remove('hero-vignette-clear');
+        vignetteLayer.classList.add('hero-vignette-default');
+        latticeLayer.classList.remove('opacity-0');
+        buildingImg.classList.remove('scale-100');
+        buildingImg.classList.add('scale-[1.02]');
+        toggleBtn.textContent = 'View Campus Architecture';
+        toggleBtn.setAttribute('aria-pressed', 'false');
+      }
+    }
+
+    // PILLAR SELECTOR
+    function selectPillar(idx) {
+      const p = corePillarsData[idx];
+      if (!p) return;
+      document.querySelectorAll('.pillar-tab').forEach((btn) => {
+        if (Number(btn.dataset.pillar) === idx) {
+          btn.classList.remove('bg-parchment-warm', 'text-slate-700');
+          btn.classList.add('bg-oxford', 'text-white');
+        } else {
+          btn.classList.remove('bg-oxford', 'text-white');
+          btn.classList.add('bg-parchment-warm', 'text-slate-700');
+        }
+      });
+      document.getElementById('pillarDisplayBox').innerHTML = `
+        <div class="inline-block px-2.5 py-0.5 rounded bg-sage-muted text-sage text-xs font-semibold">${p.tag}</div>
+        <h3 class="font-serif text-2xl font-bold text-oxford">${p.title}</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">${p.desc}</p>
+        <div class="pt-2 text-xs font-semibold text-burgundy">${p.highlight}</div>
+      `;
+    }
+
+    // SECTION SWITCHING
+    function switchSection(sectionId) {
+      document.querySelectorAll('.view-section').forEach((sec) => {
+        sec.classList.add('hidden');
+      });
+      const target = document.getElementById('section-' + sectionId);
+      if (target) {
+        target.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        if (btn.dataset.nav === sectionId) {
+          btn.classList.add('nav-tab-active', 'text-gold-light');
+          btn.classList.remove('text-slate-200');
+        } else {
+          btn.classList.remove('nav-tab-active', 'text-gold-light');
+          btn.classList.add('text-slate-200');
+        }
+      });
+
+      const mainEl = document.querySelector('main');
+      if (mainEl) {
+        const yOffset = -115;
+        const y = mainEl.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    }
+
+    // MOBILE NAVIGATION DRAWER & CONTACT SCROLL HELPERS
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileNavDrawer');
+      const btn = document.getElementById('mobileMenuBtn');
+      const openIcon = document.getElementById('mobileMenuIconOpen');
+      const closeIcon = document.getElementById('mobileMenuIconClose');
+      const isHidden = drawer.classList.contains('hidden');
+
+      if (isHidden) {
+        drawer.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        openIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        openIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      }
+    }
+
+    function handleMobileNav(sectionId) {
+      const drawer = document.getElementById('mobileNavDrawer');
+      if (!drawer.classList.contains('hidden')) {
+        toggleMobileMenu();
+      }
+      switchSection(sectionId);
+    }
+
+    function scrollToContactFooter(e) {
+      if (e) e.preventDefault();
+      const footer = document.getElementById('institutional-footer');
+      if (footer) {
+        footer.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function handleMobileContact(e) {
+      const drawer = document.getElementById('mobileNavDrawer');
+      if (!drawer.classList.contains('hidden')) {
+        toggleMobileMenu();
+      }
+      scrollToContactFooter(e);
+    }
+
+    // QUICK COLLECTION EXPLORE FROM HERO PILLS
+    function quickCollectionExplore(category) {
+      activeBookCategory = category;
+      updateBookCategoryButtons();
+      renderBooks();
+      switchSection('publications');
+    }
+
+    // FACULTY FILTER & RENDER (Rank Filter Pills Only)
+    function setFacultyRankFilter(rank) {
+      activeFacultyRank = rank;
+      updateFacultyRankButtons();
+      renderFaculty();
+    }
+
+    function updateFacultyRankButtons() {
+      document.querySelectorAll('.faculty-pill').forEach((btn) => {
+        if (btn.dataset.rank === activeFacultyRank) {
+          btn.classList.remove('bg-parchment-warm', 'text-slate-700');
+          btn.classList.add('bg-oxford', 'text-white');
+        } else {
+          btn.classList.remove('bg-oxford', 'text-white');
+          btn.classList.add('bg-parchment-warm', 'text-slate-700');
+        }
+      });
+    }
+
+    function renderFaculty() {
+      const grid = document.getElementById('facultyGrid');
+      const filtered = facultyData.filter((f) => {
+        return activeFacultyRank === 'all' || f.filterGroup === activeFacultyRank;
+      });
+
+      grid.innerHTML = filtered
+        .map((fellow) => {
+          const originalIdx = facultyData.indexOf(fellow);
+          return `
+            <article class="oxbridge-card bg-parchment-card border border-stoneborder rounded-2xl p-6 flex flex-col justify-between shadow-xs">
+              <div>
+                <div class="flex items-start justify-between gap-3 mb-4">
+                  <div class="w-14 h-14 rounded-full bg-gradient-to-br from-oxford to-oxford-light text-gold-light flex items-center justify-center font-serif font-bold text-lg shrink-0 border-2 border-gold/60">
+                    ${fellow.initials}
+                  </div>
+                  <span class="px-2.5 py-1 bg-sage-muted text-sage font-cinzel text-[11px] font-bold rounded-full">
+                    ${fellow.bps}
+                  </span>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-oxford leading-snug">${fellow.name}</h3>
+                <p class="text-xs font-semibold text-burgundy mt-0.5 mb-3">${fellow.rank}</p>
+                <div class="text-xs text-slate-600 leading-relaxed mb-4">
+                  <span class="font-semibold text-oxford">Specialization:</span> ${fellow.focus}
+                </div>
+              </div>
+              <div class="pt-4 border-t border-stoneborder flex items-center justify-between gap-2 text-xs">
+                <a href="mailto:${fellow.emails[0]}" class="text-slate-600 hover:text-oxford truncate">${fellow.emails[0]}</a>
+                <button onclick="openFacultyModal(${originalIdx})" class="font-bold text-burgundy hover:underline shrink-0 cursor-pointer">
+                  Scholar Dossier &rarr;
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function openFacultyModal(index) {
+      const f = facultyData[index];
+      if (!f) return;
+      const content = document.getElementById('facultyModalContent');
+      content.innerHTML = `
+        <div class="flex items-center gap-4 pb-5 mb-5 border-b border-stoneborder">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-oxford to-oxford-light text-gold-light flex items-center justify-center font-serif text-2xl font-bold shrink-0 border-2 border-gold">
+            ${f.initials}
+          </div>
+          <div>
+            <span class="px-2.5 py-0.5 bg-sage-muted text-sage font-cinzel text-[11px] font-bold rounded-full">${f.bps}</span>
+            <h3 id="facultyModalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-oxford mt-1">${f.name}</h3>
+            <p class="text-sm font-semibold text-burgundy">${f.rank}</p>
+          </div>
+        </div>
+        <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+          <div>
+            <div class="font-cinzel text-xs font-bold uppercase tracking-wider text-oxford mb-1">Research Specializations</div>
+            <p>${f.focus}</p>
+          </div>
+          <div>
+            <div class="font-cinzel text-xs font-bold uppercase tracking-wider text-oxford mb-1">Academic Biography</div>
+            <p>${f.bio}</p>
+          </div>
+          <div>
+            <div class="font-cinzel text-xs font-bold uppercase tracking-wider text-oxford mb-1.5">Selected Scholarly Works</div>
+            <ul class="list-disc pl-5 space-y-1 text-xs text-slate-700">
+              ${f.selectedWorks.map((w) => `<li>${w}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="bg-parchment p-4 rounded-xl border border-stoneborder space-y-1.5 text-xs">
+            <div><strong class="text-oxford">Telephone Extension:</strong> ${f.phone}</div>
+            <div><strong class="text-oxford">Institutional Email:</strong> ${f.emails.map((e) => `<a href="mailto:${e}" class="text-burgundy font-semibold hover:underline">${e}</a>`).join(' / ')}</div>
+          </div>
+        </div>
+      `;
+      document.getElementById('facultyModal').classList.remove('hidden');
+    }
+
+    // UNIVERSITY PRESS BOOK CATALOGUE RENDERER (Category Pills Only)
+    function setBookFilter(category) {
+      activeBookCategory = category;
+      updateBookCategoryButtons();
+      renderBooks();
+    }
+
+    function updateBookCategoryButtons() {
+      document.querySelectorAll('.book-cat-btn').forEach((btn) => {
+        if (btn.dataset.bookCat === activeBookCategory) {
+          btn.classList.remove('bg-parchment-warm', 'text-slate-700');
+          btn.classList.add('bg-oxford', 'text-white');
+        } else {
+          btn.classList.remove('bg-oxford', 'text-white');
+          btn.classList.add('bg-parchment-warm', 'text-slate-700');
+        }
+      });
+    }
+
+    function renderBooks() {
+      const grid = document.getElementById('booksGrid');
+      const filtered = booksData.filter((b) => {
+        return activeBookCategory === 'all' || b.category === activeBookCategory;
+      });
+
+      grid.innerHTML = filtered
+        .map(
+          (book) => `
+          <article class="oxbridge-card bg-parchment-card border border-stoneborder rounded-2xl p-5 flex flex-col justify-between shadow-xs">
+            <div>
+              <!-- Oxford/Cambridge University Press Book Jacket Mockup -->
+              <div class="press-book-cover bg-gradient-to-br ${book.coverTheme} text-white rounded-xl p-5 mb-4 border border-gold/40 relative overflow-hidden">
+                <div class="flex items-center justify-between text-[10px] font-cinzel uppercase tracking-widest text-gold-light mb-3 border-b border-white/15 pb-2">
+                  <span>NIHCR University Press</span>
+                  <span>${book.language}</span>
+                </div>
+                ${
+                  book.urduTitle
+                    ? `<div dir="rtl" lang="ur" class="font-urdu text-lg text-gold-light leading-loose mb-1">${book.urduTitle}</div>`
+                    : ''
+                }
+                <h3 class="font-serif text-lg font-bold leading-snug text-white line-clamp-2">${book.title}</h3>
+                <div class="mt-3 text-[11px] text-slate-200 font-medium">${book.author}</div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sage-muted text-sage">
+                  ${book.category}
+                </span>
+                <span class="font-serif font-bold text-base text-oxford">${book.pricePkr}</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">${book.desc}</p>
+            </div>
+
+            <div class="pt-3.5 border-t border-stoneborder flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-burgundy">50% Academic Discount</span>
+              <button onclick="openOrderModal('${book.title.replace(/'/g, "\\'")} (${book.pricePkr})')" class="px-3.5 py-1.5 bg-oxford hover:bg-burgundy text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer">
+                Order / Quote
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    // CURATED REFERENCE LIBRARY HIGHLIGHTS RENDERER (Collection Tabs Only)
+    function setLibraryCollection(col) {
+      activeLibraryCol = col;
+      document.querySelectorAll('.lib-tab-btn').forEach((btn) => {
+        if (btn.dataset.libCol === col) {
+          btn.classList.remove('bg-parchment-warm', 'text-slate-700');
+          btn.classList.add('bg-oxford', 'text-white');
+        } else {
+          btn.classList.remove('bg-oxford', 'text-white');
+          btn.classList.add('bg-parchment-warm', 'text-slate-700');
+        }
+      });
+      renderLibraryHoldings();
+    }
+
+    function renderLibraryHoldings() {
+      const grid = document.getElementById('libraryCardsGrid');
+      const filtered = libraryHoldings.filter((item) => {
+        return activeLibraryCol === 'all' || item.category === activeLibraryCol;
+      });
+
+      grid.innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="oxbridge-card bg-parchment-card border border-stoneborder rounded-2xl p-6 flex flex-col justify-between shadow-xs">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-xs font-bold text-burgundy bg-parchment-warm px-2.5 py-1 rounded border border-stoneborder">${item.callNo}</span>
+                <span class="px-2.5 py-1 bg-sage-muted text-sage rounded-full text-[11px] font-semibold">${item.status}</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-oxford leading-snug mb-2">${item.title}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">${item.summary}</p>
+            </div>
+            <div class="pt-3 border-t border-stoneborder text-[11px] font-cinzel font-semibold uppercase tracking-wider text-sage">
+              ${item.category}
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    // MODALS
+    function openOrderModal(bookTitle) {
+      document.getElementById('orderBookTitleInput').value = bookTitle || '';
+      document.getElementById('orderModal').classList.remove('hidden');
+    }
+
+    function openSubmissionModal(journalName) {
+      if (journalName) {
+        const sel = document.getElementById('submissionJournalSelect');
+        for (let i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value === journalName) {
+            sel.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      document.getElementById('submissionModal').classList.remove('hidden');
+    }
+
+    function openRsvpModal(eventName) {
+      document.getElementById('rsvpEventInput').value = eventName || 'Weekends of Discourse on History';
+      document.getElementById('rsvpModal').classList.remove('hidden');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+    function submitOrderForm(e) {
+      e.preventDefault();
+      closeModal('orderModal');
+      showToast('Order requisition sent to NIHCR University Press (+92-333-5112490). An invoice reflecting your 50% academic discount will follow via email.');
+    }
+
+    function submitManuscriptForm(e) {
+      e.preventDefault();
+      closeModal('submissionModal');
+      showToast('Manuscript submission registered with the NIHCR Editorial Board for double-blind peer review.');
+    }
+
+    function submitRsvpForm(e) {
+      e.preventDefault();
+      closeModal('rsvpModal');
+      showToast('Colloquium seat reservation and Saturday 18:00 PST calendar reminder confirmed.');
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 6000);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['facultyModal', 'orderModal', 'submissionModal', 'rsvpModal'].forEach(closeModal);
+      }
+    });
+
+    ['facultyModal', 'orderModal', 'submissionModal', 'rsvpModal'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+      document.getElementById('countAllBooks').textContent = booksData.length;
+      selectPillar(0);
+      renderFaculty();
+      renderBooks();
+      renderLibraryHoldings();
+    });
+  </script>
+</body>
+</html>
