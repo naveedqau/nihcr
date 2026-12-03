@@ -222,11 +222,19 @@
       <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
         <!-- Brand Crest & Institutional Title -->
         <a href="#section-overview" onclick="switchSection('overview'); return false;" class="flex items-center gap-3.5 group shrink-0">
-          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-burgundy via-burgundy-dark to-oxford-dark border-2 border-gold/75 flex items-center justify-center shadow-md shrink-0">
-            <svg class="w-6 h-6 text-gold-light" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L3 7.5v9L12 21l9-4.5v-9L12 3z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v10M8 9.5h8" />
-            </svg>
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/95 border-2 border-gold/80 flex items-center justify-center shadow-md shrink-0 overflow-hidden p-0.5">
+            <img
+              src="logo.jpg"
+              alt="NIHCR Official Emblem Logo"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              class="w-full h-full object-contain rounded-lg"
+            />
+            <div class="hidden w-full h-full rounded-lg bg-gradient-to-br from-burgundy via-burgundy-dark to-oxford-dark flex items-center justify-center">
+              <svg class="w-6 h-6 text-gold-light" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L3 7.5v9L12 21l9-4.5v-9L12 3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v10M8 9.5h8" />
+              </svg>
+            </div>
           </div>
           <div>
             <div class="flex items-center gap-2">
@@ -311,7 +319,7 @@
     <!-- Full-Bleed Architectural Photograph of NIHCR Campus Building, QAU Islamabad -->
     <img
       id="heroBuildingImg"
-      src="hero.jpg"
+      src="image_generation_content/2968031120598558765"
       onerror="this.onerror=null; this.src='https://placehold.co/1600x900/0A192F/E6C770?text=NIHCR+Campus+Building+%E2%80%A2+Quaid-i-Azam+University,+Islamabad';"
       alt="Architectural view of the National Institute of Historical and Cultural Research (NIHCR) building at Quaid-i-Azam University, Islamabad"
       class="hero-building-bg absolute inset-0 w-full h-full object-cover object-center scale-[1.02] pointer-events-none select-none"
@@ -793,12 +801,30 @@
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
         <!-- Col 1: Institutional Identity & Campus Contact -->
         <div class="lg:col-span-5 space-y-4">
-          <div class="font-serif text-2xl font-bold text-white leading-snug">
-            National Institute of Historical and Cultural Research (NIHCR)
+          <div class="flex items-start gap-4">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-white/95 border-2 border-gold/75 flex items-center justify-center shadow-lg shrink-0 overflow-hidden p-1 mt-0.5">
+              <img
+                src="logo.jpg"
+                alt="NIHCR Official Emblem Logo"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                class="w-full h-full object-contain rounded-lg"
+              />
+              <div class="hidden w-full h-full rounded-lg bg-gradient-to-br from-burgundy via-burgundy-dark to-oxford-dark flex items-center justify-center">
+                <svg class="w-7 h-7 text-gold-light" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L3 7.5v9L12 21l9-4.5v-9L12 3z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v10M8 9.5h8" />
+                </svg>
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="font-serif text-2xl font-bold text-white leading-snug">
+                National Institute of Historical and Cultural Research (NIHCR)
+              </div>
+              <p class="font-cinzel text-xs uppercase tracking-[0.18em] text-gold-light font-semibold">
+                Centre of Excellence &bull; Quaid-i-Azam University
+              </p>
+            </div>
           </div>
-          <p class="font-cinzel text-xs uppercase tracking-[0.18em] text-gold-light font-semibold">
-            Centre of Excellence &bull; Quaid-i-Azam University
-          </p>
           <address class="not-italic text-sm text-slate-300 leading-relaxed space-y-1.5 pt-1">
             <p>Near Quaid-i-Azam University, New Campus, Shahdara Road</p>
             <p>P.O. Box 1230, Islamabad-44000, Pakistan</p>
