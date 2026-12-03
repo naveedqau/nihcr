@@ -224,7 +224,7 @@
         <a href="#section-overview" onclick="switchSection('overview'); return false;" class="flex items-center gap-3.5 group shrink-0">
           <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/95 border-2 border-gold/80 flex items-center justify-center shadow-md shrink-0 overflow-hidden p-0.5">
             <img
-              src="logo.jpg"
+              src="./logo.jpg"
               alt="NIHCR Official Emblem Logo"
               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
               class="w-full h-full object-contain rounded-lg"
@@ -319,7 +319,7 @@
     <!-- Full-Bleed Architectural Photograph of NIHCR Campus Building, QAU Islamabad -->
     <img
       id="heroBuildingImg"
-      src="hero.png"
+      src="./hero.png"
       data-fallbacks="Hero.png,hero.jpg,Hero.jpg,images/hero.png,images/hero.jpg,https://placehold.co/1600x900/0A192F/E6C770?text=NIHCR+Campus+Building+%E2%80%A2+Quaid-i-Azam+University,+Islamabad"
       onerror="const list = this.dataset.fallbacks.split(','); const next = list.shift(); this.dataset.fallbacks = list.join(','); if (next) { this.src = next; } else { this.onerror = null; }"
       alt="Architectural view of the National Institute of Historical and Cultural Research (NIHCR) building at Quaid-i-Azam University, Islamabad"
@@ -474,8 +474,14 @@
           <div class="bg-parchment-card border border-gold/50 rounded-2xl p-6 sm:p-8 shadow-md relative overflow-hidden">
             <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-oxford via-burgundy to-gold"></div>
             <div class="flex items-center gap-4 pb-5 mb-5 border-b border-stoneborder">
-              <div class="w-16 h-16 rounded-full bg-gradient-to-br from-oxford to-oxford-light text-gold-light flex items-center justify-center font-serif text-2xl font-bold shrink-0 border-2 border-gold shadow-sm">
-                SMA
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-oxford to-oxford-light text-gold-light flex items-center justify-center font-serif text-2xl font-bold shrink-0 border-2 border-gold shadow-md overflow-hidden">
+                <img
+                  src="./director.jpg"
+                  alt="Prof. Dr. Sajid Mahmood Awan — Acting Director, NIHCR"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                  class="w-full h-full object-cover object-top"
+                />
+                <span class="hidden">SMA</span>
               </div>
               <div>
                 <span class="font-cinzel text-[11px] font-bold uppercase tracking-widest text-burgundy">From the Director&rsquo;s Desk</span>
@@ -805,7 +811,7 @@
           <div class="flex items-start gap-4">
             <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-white/95 border-2 border-gold/75 flex items-center justify-center shadow-lg shrink-0 overflow-hidden p-1 mt-0.5">
               <img
-                src="logo.jpg"
+                src="./logo.jpg"
                 alt="NIHCR Official Emblem Logo"
                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
                 class="w-full h-full object-contain rounded-lg"
@@ -1049,11 +1055,12 @@
       },
     ];
 
-    // 2. AUTHENTIC NIHCR FACULTY & FELLOWS DATA
+    // 2. AUTHENTIC NIHCR FACULTY & FELLOWS DATA (With Local Portrait Support + Fallback)
     const facultyData = [
       {
         name: 'Prof. Dr. Sajid Mahmood Awan',
         initials: 'SMA',
+        photo: './director.jpg',
         rank: 'Acting Director & Principal Research Fellow (Professor)',
         filterGroup: 'Professors',
         bps: 'BPS-20',
@@ -1070,6 +1077,7 @@
       {
         name: 'Dr. Altaf Ullah',
         initials: 'AU',
+        photo: './altaf.jpg',
         rank: 'Senior Research Fellow (Associate Professor)',
         filterGroup: 'Associate Professors',
         bps: 'BPS-19',
@@ -1086,6 +1094,7 @@
       {
         name: 'Dr. Muhammad Hassan',
         initials: 'MH',
+        photo: './hassan.jpg',
         rank: 'Senior Research Fellow (Associate Professor)',
         filterGroup: 'Associate Professors',
         bps: 'BPS-19',
@@ -1101,6 +1110,7 @@
       {
         name: 'Dr. Rahat Zubair Malik',
         initials: 'RZM',
+        photo: './rahat.jpg',
         rank: 'Senior Research Fellow (Associate Professor)',
         filterGroup: 'Associate Professors',
         bps: 'BPS-19',
@@ -1116,6 +1126,7 @@
       {
         name: 'Dr. Akhtar Rasool Bodla',
         initials: 'ARB',
+        photo: './bodla.jpg',
         rank: 'Senior Research Fellow (Associate Professor)',
         filterGroup: 'Associate Professors',
         bps: 'BPS-19',
@@ -1131,6 +1142,7 @@
       {
         name: 'Dr. Rao Nadeem Alam',
         initials: 'RNA',
+        photo: './nadeem.jpg',
         rank: 'Research Fellow / Visiting Faculty Associate',
         filterGroup: 'Research Fellows',
         bps: 'BPS-18',
@@ -1461,7 +1473,7 @@
       switchSection('publications');
     }
 
-    // FACULTY FILTER & RENDER (Rank Filter Pills Only)
+    // FACULTY FILTER & RENDER (Rank Filter Pills + Portrait Image Support)
     function setFacultyRankFilter(rank) {
       activeFacultyRank = rank;
       updateFacultyRankButtons();
@@ -1493,8 +1505,14 @@
             <article class="oxbridge-card bg-parchment-card border border-stoneborder rounded-2xl p-6 flex flex-col justify-between shadow-xs">
               <div>
                 <div class="flex items-start justify-between gap-3 mb-4">
-                  <div class="w-14 h-14 rounded-full bg-gradient-to-br from-oxford to-oxford-light text-gold-light flex items-center justify-center font-serif font-bold text-lg shrink-0 border-2 border-gold/60">
-                    ${fellow.initials}
+                  <div class="w-16 h-16 rounded-full bg-gradient-to-br from-oxford to-oxford-light text-gold-light flex items-center justify-center font-serif font-bold text-lg shrink-0 border-2 border-gold/70 shadow-sm overflow-hidden">
+                    <img
+                      src="${fellow.photo}"
+                      alt="${fellow.name}"
+                      onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                      class="w-full h-full object-cover object-top"
+                    />
+                    <span class="hidden">${fellow.initials}</span>
                   </div>
                   <span class="px-2.5 py-1 bg-sage-muted text-sage font-cinzel text-[11px] font-bold rounded-full">
                     ${fellow.bps}
@@ -1524,8 +1542,14 @@
       const content = document.getElementById('facultyModalContent');
       content.innerHTML = `
         <div class="flex items-center gap-4 pb-5 mb-5 border-b border-stoneborder">
-          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-oxford to-oxford-light text-gold-light flex items-center justify-center font-serif text-2xl font-bold shrink-0 border-2 border-gold">
-            ${f.initials}
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-oxford to-oxford-light text-gold-light flex items-center justify-center font-serif text-2xl font-bold shrink-0 border-2 border-gold shadow-md overflow-hidden">
+            <img
+              src="${f.photo}"
+              alt="${f.name}"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              class="w-full h-full object-cover object-top"
+            />
+            <span class="hidden">${f.initials}</span>
           </div>
           <div>
             <span class="px-2.5 py-0.5 bg-sage-muted text-sage font-cinzel text-[11px] font-bold rounded-full">${f.bps}</span>
